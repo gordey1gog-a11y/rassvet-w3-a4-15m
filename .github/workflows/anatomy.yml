@@ -1,0 +1,26 @@
+name: Counter-moves inside completed historical legs
+on: workflow_dispatch
+jobs:
+  descriptive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install duckdb
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47039194350
+          name: targets-A4
+          path: targets
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47041162637
+          name: pivot-all-sizes
+          path: matched
+      - run: python leg_anatomy.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anatomy
+          path: anatomy/
+
