@@ -84,7 +84,7 @@ def main(sym):
             calc=pd.concat([calc,native])
             # Apply identical literal-close clock definitions as the exported series.
             clock=stamp
-            fixes={"TIME_HOUR__utc":clock.hour,"TIME_WEEKDAY__utc":clock.weekday,"FUNDING_CLOCK__fixed_000816":480-(clock.hour*60+clock.minute+clock.second/60+clock.microsecond/60000000)%480}
+            fixes={"TIME_HOUR__utc":clock.hour,"TIME_WEEKDAY__utc":clock.weekday(),"FUNDING_CLOCK__fixed_000816":480-(clock.hour*60+clock.minute+clock.second/60+clock.microsecond/60000000)%480}
             for a,z,h in [("tokyo","Asia/Tokyo",540),("london","Europe/London",480),("new_york","America/New_York",570)]:
                 local=clock.tz_convert(z);fixes["LOCAL_OPEN_CLOCK__"+a]=(local.hour*60+local.minute-h)%1440
             for k,v in fixes.items():
