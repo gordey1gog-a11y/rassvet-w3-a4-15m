@@ -1,0 +1,33 @@
+name: Paired implementation check on synthetic outcomes
+on:
+  workflow_dispatch:
+    inputs:
+      slots:
+        default: '3'
+        required: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: ${{ fromJSON(inputs.slots) }}
+      fail-fast: false
+      matrix:
+        sym: [BTCUSDT, ETHUSDT, SOLUSDT]
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      SYMBOL: ${{ matrix.sym }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip -q install "numpy<2.3" "pandas>=2.2,<3" pyarrow
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47022458362
+          name: features-${{ matrix.sym }}
+          path: wide
+      - run: python validation/null_vectors.py
+
