@@ -39,6 +39,12 @@ jobs:
           run-id: 47022458362
           name: features-${{ matrix.sym }}
           path: wide
+      - run: python sealed_surface.py "$SYMBOL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: surface-${{ matrix.sym }}
+          path: surface/${{ matrix.sym }}/
+          compression-level: 0
       - run: python audit_prefix.py "$SYMBOL"
       - uses: actions/upload-artifact@v4
         if: always()

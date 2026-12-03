@@ -91,9 +91,9 @@ def main(sym):
                 if "F_15m__"+k in calc:calc["F_15m__"+k]=np.float32(v)
             fullpath=Path("wide")/f"{stamp.year}.parquet"
             df=pd.read_parquet(fullpath,filters=[("close_ts","==",cut)])
-            expected=df.iloc[0];calc=calc.reindex(expected.index)
+            expected=df.iloc[0];missing=sorted(set(expected.index)-set(calc.index));extra=sorted(set(calc.index)-set(expected.index));calc=calc.reindex(expected.index)
             ok=(calc==expected)|(calc.isna()&expected.isna())
-            results.append({"coin":sym,"ts":cut,"features":len(ok),"exact_matches":int(ok.sum()),"mismatch":ok.index[~ok].tolist(),"raw_month":period})
+            results.append({"coin":sym,"ts":cut,"features":len(ok),"exact_matches":int(ok.sum()),"missing_columns":missing,"extra_columns":extra,"finite_features":int(expected.notna().sum()),"mismatch":ok.index[~ok].tolist(),"raw_month":period})
             print(sym,cut,int(ok.sum()),len(ok),flush=True)
         finally:
             # Only transient, runner-local files that this verification job owns.
