@@ -7,6 +7,7 @@ import pandas as pd
 from study_fast import feature_frame
 from study_features import feature_metadata
 from ingest import SEAL
+from augment import overlay
 
 def features(b, peer=None):
     idx=pd.to_datetime(b.index+1,unit="ms",utc=True)
@@ -65,7 +66,10 @@ def features(b, peer=None):
             temp=pd.DataFrame({"high":h,"low":l,"k":period},index=g.index)
             hist=temp.groupby("k").agg({"high":"max","low":"min"}).shift()
             # First partial calendar period has no certified full predecessor.
-            if len(hist)>1: hist.iloc[1]=np.nan
+            if len(hist)>1:
+                begin=clock[0].floor(freq) if freq in ("h","4h","D") else clock[0].tz_localize(None).to_period(freq).start_time.tz_localize("UTC")
+                if clock[0]-pd.Timedelta(minutes=15)+pd.Timedelta(milliseconds=1)!=begin:
+                    hist.iloc[1]=np.nan
             extra[f"prior_hi_{label}"]=(c-temp.k.map(hist.high))/c*10000
             extra[f"prior_lo_{label}"]=(c-temp.k.map(hist.low))/c*10000
         additions.append(pd.DataFrame(extra,index=g.index))
@@ -85,15 +89,34 @@ def run(sym):
         b["funding_rate"]=fund.set_index("fundingTime").rate.reindex(b.index,method="ffill")
     out=Path("features")/sym
     out.mkdir(parents=True,exist_ok=True)
-    frame=features(b)
+    b,ctx=overlay(sym,b)
+    # Derivative context and the exact clock are available as of the decision.
+    b.to_parquet(folder/"bars_enriched.parquet",compression="zstd")
+    frame=features(b,ctx)
+    minute=b.filter(regex="^M1__")
+    if len(minute.columns): frame=frame.join(minute.astype("float32"))
+    clock=pd.to_datetime(b.index,unit="ms",utc=True)
+    for name,value in [("TIME_HOUR__utc",clock.hour),("TIME_WEEKDAY__utc",clock.weekday),("FUNDING_CLOCK__fixed_000816",480-(clock.hour*60+clock.minute+clock.second/60+clock.microsecond/60000000)%480)]:
+        col="F_15m__"+name
+        if col in frame: frame[col]=np.asarray(value,dtype="float32")
+    for name,zone,minute_open in [("tokyo","Asia/Tokyo",540),("london","Europe/London",480),("new_york","America/New_York",570)]:
+        local=clock.tz_convert(zone)
+        col="F_15m__LOCAL_OPEN_CLOCK__"+name
+        if col in frame: frame[col]=np.asarray((local.hour*60+local.minute-minute_open)%1440,dtype="float32")
     meta=feature_metadata("15m")
     groups={}
     for col in frame:
         family=meta[col]["family"] if col in meta else "A4_"+col.split("__")[-1].rsplit("_",1)[0].upper()
+        if col.startswith("M1__"): family=col.split("__")[1]
         groups.setdefault(family,[]).append(col)
     rows=[]
     for year,part in frame.groupby(pd.to_datetime(frame.index,unit="ms",utc=True).year):
         part.to_parquet(out/f"{year}.parquet",compression="zstd")
+        # Small all-bar projections can be collected before the full matrix.
+        small=out/"small"
+        small.mkdir(exist_ok=True)
+        selection=[c for c in part if c.startswith(("A4__","M1__"))]
+        part[selection].to_parquet(small/f"{year}.parquet",compression="zstd")
         for family,cols in groups.items():
             mask=part[cols].notna()
             valid=mask.any(axis=1)

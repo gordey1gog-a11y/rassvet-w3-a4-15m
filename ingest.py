@@ -98,9 +98,23 @@ def compact(path,layer):
                 frame["last_min_quote"]=grouped.quote_volume.last()
                 frame["last_min_delta"]=2*grouped.taker_buy_quote.last()-frame.last_min_quote
                 frame["last_min_ret"]=((grouped.close.last()/grouped.open.last())-1)*10000
-                frame=frame.loc[grouped.close.count()==15]
+                complete=grouped[["open","high","low","close"]].count().eq(15).all(axis=1)
+                for col in SUM: frame[col]=frame[col].where(grouped[col].count().eq(15))
+                assert (chunk[["open","high","low","close"]].dropna()>0).all().all()
+                assert not ((chunk.high<chunk[["open","low","close"]].max(axis=1))|(chunk.low>chunk[["open","high","close"]].min(axis=1))).any()
+                final=chunk.loc[chunk.close_time==chunk.group].set_index("group")
+                frame["last_min_quote"]=final.quote_volume
+                frame["last_min_delta"]=2*final.taker_buy_quote-final.quote_volume
+                frame["last_min_ret"]=(final.close/final.open-1)*10000
+                frame=frame.loc[complete]
                 out.append(frame)
     return pd.concat(out) if out else pd.DataFrame()
+
+def unique_bars(f):
+    dup=f.loc[f.index.duplicated(keep=False)]
+    if not dup.empty and dup.groupby(level=0).nunique(dropna=False).gt(1).any().any():
+        raise ValueError("Conflicting overlapping archives")
+    return f[~f.index.duplicated(keep="first")].sort_index()
 
 def run(symbol,inventory,out,remote):
     store=out/symbol
@@ -134,7 +148,7 @@ def run(symbol,inventory,out,remote):
                     assert not f.fundingTime.duplicated().any()
                     f.to_parquet(store/"funding.parquet",index=False)
                 else:
-                    f=f[~f.index.duplicated(keep="first")].sort_index()
+                    f=unique_bars(f)
                     frames[layer]=f
     if "klines" not in frames: raise ValueError(f"No price data for {symbol}")
     bars=frames.pop("klines")

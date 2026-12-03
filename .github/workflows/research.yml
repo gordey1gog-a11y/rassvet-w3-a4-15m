@@ -43,6 +43,15 @@ jobs:
       - if: inputs.stage == 'features'
         uses: actions/upload-artifact@v4
         with:
+          name: compact-${{ matrix.symbol }}
+          path: |
+            compact/${{ matrix.symbol }}/bars_enriched.parquet
+            features/${{ matrix.symbol }}/coverage.csv
+            features/${{ matrix.symbol }}/small/
+          compression-level: 0
+      - if: inputs.stage == 'features'
+        uses: actions/upload-artifact@v4
+        with:
           name: features-${{ matrix.symbol }}
           path: features/${{ matrix.symbol }}/
           compression-level: 0

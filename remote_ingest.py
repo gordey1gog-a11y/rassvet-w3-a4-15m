@@ -6,7 +6,8 @@ import json
 import sys
 import tempfile
 import pandas as pd
-from ingest import SEAL, LAYERS, keys, compact, obtain
+from ingest import SEAL, LAYERS, keys, compact, obtain, unique_bars
+from augment import save_minutes
 import requests
 
 def build(sym):
@@ -21,6 +22,10 @@ def build(sym):
             p=Path(d)/"public.zip"
             digest=obtain(key,p)
             f=compact(p,layer)
+            if layer=="klines":
+                cache=Path("minute_cache")/sym
+                cache.mkdir(parents=True,exist_ok=True)
+                save_minutes(p,cache/(period+".parquet"))
             return period,digest,f
     for layer in LAYERS:
         pieces=[]
@@ -36,8 +41,7 @@ def build(sym):
             assert not data.fundingTime.duplicated().any()
             data.to_parquet(folder/"funding.parquet",index=False)
         else:
-            assert not data.index.duplicated().any()
-            frames[layer]=data.sort_index()
+            frames[layer]=unique_bars(data)
         print(sym,layer,len(data),flush=True)
     base=frames.pop("klines")
     for f in frames.values(): base=base.join(f)

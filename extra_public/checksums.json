@@ -1,0 +1,190 @@
+{
+  "1000BONKUSDT/settled.parquet": {
+    "bytes": 56513,
+    "sha256": "40a0f5d17030bb30a664a1a86cd77f60909f02826be4bd8acd7e6b3ddf7c35de"
+  },
+  "1000PEPEUSDT/settled.parquet": {
+    "bytes": 38643,
+    "sha256": "599c59d5df8a4da8512764ac038e13536f6d17ad2d0d09b90c6a2719ba890dd6"
+  },
+  "1000RATSUSDT/settled.parquet": {
+    "bytes": 59859,
+    "sha256": "e8d241cc2d1e8862b63206c018fb24dc1f89505d8169f099777ea69b15f07d18"
+  },
+  "1000SATSUSDT/settled.parquet": {
+    "bytes": 49883,
+    "sha256": "041d51ad0516059405e713c9f5fbc411c2e738f8adf0800ed9a636afc6b822cf"
+  },
+  "AGTUSDT/settled.parquet": {
+    "bytes": 16165,
+    "sha256": "9d06dca2599e98994b1f3417ffb7b062246289811f452abf36d91a96befa9cd3"
+  },
+  "ARKMUSDT/settled.parquet": {
+    "bytes": 34550,
+    "sha256": "04334a77d028c8f4e12f609e74d31afdd98effe99c22d99ead988ff569c31999"
+  },
+  "ARUSDT/settled.parquet": {
+    "bytes": 58078,
+    "sha256": "792581be7cbc2ec5c114cbab5c6a142ff224dd498d5ab7a2d1fee93ee5392492"
+  },
+  "BIOUSDT/settled.parquet": {
+    "bytes": 36028,
+    "sha256": "16c4d42389900aa708661966dcc8ab3947064f80b2215879c881dd2a18da4424"
+  },
+  "BLESSUSDT/settled.parquet": {
+    "bytes": 6460,
+    "sha256": "f138b27867d128a580611af5ec95320a5640eecb2891747208357c7cc4c53802"
+  },
+  "BNBUSDT/settled.parquet": {
+    "bytes": 87007,
+    "sha256": "5d77fd28d17be76eb8502a28f6f8c864aac39367c5f3545a70ac7cac7eb3c64b"
+  },
+  "BTCUSDT/boundary.parquet": {
+    "bytes": 60624,
+    "sha256": "054fb6dafd3de607a35295543fe738d12a4c7606d5a8ea9f53ce3218d7d463fb"
+  },
+  "BTCUSDT/prebars.parquet": {
+    "bytes": 973335,
+    "sha256": "cd97ba5efc93bb02cac5ab6807fde5e0d2eba851bed800ef5192ce864f8c02fe"
+  },
+  "BTCUSDT/prefactors.parquet": {
+    "bytes": 773058,
+    "sha256": "729f4c61085495bd4c2eece112dd95d3ff179185cc930748b45c84518d34fa93"
+  },
+  "BTCUSDT/settled.parquet": {
+    "bytes": 97396,
+    "sha256": "d8a8f26e684efb6b89aea2404df2f435461efa8996cd920b7805ca279afa395b"
+  },
+  "COAIUSDT/settled.parquet": {
+    "bytes": 15023,
+    "sha256": "f646eeb3a020a4a95ad43af863b663589b1175b3fb14869e7683bc05e1e9ee2c"
+  },
+  "DOGEUSDT/settled.parquet": {
+    "bytes": 82584,
+    "sha256": "8f5031c56074e96e4484022b04eaa3bfa44d2333817a4fa0e91db3d94497854a"
+  },
+  "DOODUSDT/settled.parquet": {
+    "bytes": 25733,
+    "sha256": "66e5748b20cdc532a7127792617e05240ef0353a6ab46a0657a69f4920ccc2bf"
+  },
+  "EIGENUSDT/settled.parquet": {
+    "bytes": 31700,
+    "sha256": "47e8b60bd1d630f1846d19bb4c8c3e4e7c27522cdd27eb4f89812bf17ae8cdc3"
+  },
+  "ENAUSDT/settled.parquet": {
+    "bytes": 50236,
+    "sha256": "3ccdff28bd8dd094053e94e22e97df57a0a185e487742669c655fdb624d543cf"
+  },
+  "ETHUSDT/boundary.parquet": {
+    "bytes": 47437,
+    "sha256": "45d7f787ff1619fcf43ed471b08294e5bcfc2669e714454c2870c3ae5583edb7"
+  },
+  "ETHUSDT/prebars.parquet": {
+    "bytes": 277648,
+    "sha256": "2fc8ae997334d12dd59c7aa1c5a7a6e382ed67160740e1e74c400ac19701b61a"
+  },
+  "ETHUSDT/prefactors.parquet": {
+    "bytes": 190611,
+    "sha256": "0e6dc4cc31833f3a0a79ba3dd263204bf2d16e474ca9cc50137359e737383031"
+  },
+  "ETHUSDT/settled.parquet": {
+    "bytes": 94761,
+    "sha256": "dfab7681fcabe50114b65c941e08964c8041dcdce13bc5dbba59e9a009f222bc"
+  },
+  "FETUSDT/settled.parquet": {
+    "bytes": 41965,
+    "sha256": "aa542bf918acab5ea8c36ab9bc9c19471700c02278217f7f2d88c93026414476"
+  },
+  "HUSDT/settled.parquet": {
+    "bytes": 16332,
+    "sha256": "bfe4aedd949aee3e13f47525eed4d4842d187eca3fa61fa097473474b82b1ade"
+  },
+  "HYPEUSDT/settled.parquet": {
+    "bytes": 13312,
+    "sha256": "558aad47f6e1d2987ef232ef19465b7c277bc08803de685ddd42d9d1502ed1d1"
+  },
+  "JCTUSDT/settled.parquet": {
+    "bytes": 2191,
+    "sha256": "da69c6bb334066ac2910d37d83362c8adbb06025749d8356380bb6fa59b79af1"
+  },
+  "JELLYJELLYUSDT/settled.parquet": {
+    "bytes": 21010,
+    "sha256": "99d5234d6f2410df3aad66d0b02f11e4de44e1d1833e00289f49806e8af6d643"
+  },
+  "JTOUSDT/settled.parquet": {
+    "bytes": 54921,
+    "sha256": "220699e7cf723d94495a1dff0e0f9adfd9145d02e0c641421851120c79557d2f"
+  },
+  "LINKUSDT/settled.parquet": {
+    "bytes": 85667,
+    "sha256": "3a2b50256b60b98bb363b699b213c56c853463c4d2526febe0113fb3705fea20"
+  },
+  "MYXUSDT/settled.parquet": {
+    "bytes": 33715,
+    "sha256": "13dc45df4e3649dca70a221367b103f76a57133c3c9d9602770ba6b6a8a5a2c2"
+  },
+  "ORDIUSDT/settled.parquet": {
+    "bytes": 57286,
+    "sha256": "2c7a0c2ee9a2ce8a15542242a1e90c80ac0c7926f045f3b9463ef4fdbac0225a"
+  },
+  "peer_btc.parquet": {
+    "bytes": 2083076,
+    "sha256": "2319226ad6141a2d011717995950f5acc7feaf45e3722e52efd497db5fc19726"
+  },
+  "peer_eth.parquet": {
+    "bytes": 1858771,
+    "sha256": "bab3d455ef00442e492da0798218d8a64c05db195cf2c69236a6ac2b6113e6ca"
+  },
+  "PENDLEUSDT/settled.parquet": {
+    "bytes": 35454,
+    "sha256": "a5be4acc71a51674f57f3ab9b648a42a4261c686c60f149aa3a7df8c5472607a"
+  },
+  "PUMPUSDT/settled.parquet": {
+    "bytes": 15526,
+    "sha256": "8d525c61f3391c1797d625c291dc5af318483e3b2b418797436d6fdfd8947794"
+  },
+  "RSRUSDT/settled.parquet": {
+    "bytes": 76948,
+    "sha256": "d749191e1ba5844973cf7045212b76e97426df19d657b59267b7934aa5e43f12"
+  },
+  "SOLUSDT/settled.parquet": {
+    "bytes": 84091,
+    "sha256": "65b851eb471d4001764f13d8f7a48b416e3e8f2e58333862dea094473f1aabdc"
+  },
+  "SPXUSDT/settled.parquet": {
+    "bytes": 25082,
+    "sha256": "b6cf31451351bb9d20098d66a30c1682013b50d17ba045043d3e101a3c87c501"
+  },
+  "SUIUSDT/settled.parquet": {
+    "bytes": 41801,
+    "sha256": "7f7b26968eae96a3a284eff34750d2cfd8524439353e843596c321ed2d418066"
+  },
+  "TIAUSDT/settled.parquet": {
+    "bytes": 64629,
+    "sha256": "b4bdcb36f9fed60da9c8a8405827cffd89ffc90dcc1912620e2068a1bffcddfa"
+  },
+  "TRXUSDT/settled.parquet": {
+    "bytes": 91132,
+    "sha256": "2c72365d2f215376e9e441f934ca8e2218132b7b3c92778ac166868b645517af"
+  },
+  "UAIUSDT/settled.parquet": {
+    "bytes": 4855,
+    "sha256": "cffa661b0b58cafada0b900f5d2ebe7e7b22f1a1a6909e7634d6bfaed8029cb9"
+  },
+  "WIFUSDT/settled.parquet": {
+    "bytes": 51640,
+    "sha256": "5a6acacde13be03be34e9a9be7717a0ccddfc07f3c905bff635bb6aef2cb1178"
+  },
+  "WLDUSDT/settled.parquet": {
+    "bytes": 35730,
+    "sha256": "652cec0afa8f3c9e5a30f1f43d2ff214a0b04b89681fd56ef7f5236c6a000bee"
+  },
+  "XRPUSDT/settled.parquet": {
+    "bytes": 90200,
+    "sha256": "56435b3393c171661ce6809273991ccbb262d23e10525d3ec83d296179aa370e"
+  },
+  "ZECUSDT/settled.parquet": {
+    "bytes": 78979,
+    "sha256": "b8cd82b900573a5d80bfcf7f68c03809088ad4c9c0516e24b5badd3ceff584dd"
+  }
+}
