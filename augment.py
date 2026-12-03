@@ -16,7 +16,7 @@ def save_minutes(path, target):
             for g in pd.read_csv(src,header=None,names=COLUMNS,dtype=str,chunksize=60000):
                 g=g.loc[~g.open_time.isin(["open_time","Open time","openTime"])].apply(pd.to_numeric)
                 assert g.close_time.max()<=SEAL and (g.close_time==g.open_time+59999).all()
-                frames.append(g[["close_time","close","high","low","volume","quote_volume"]])
+                frames.append(g[["close_time","open","close","high","low","volume","quote_volume"]])
     pd.concat(frames).to_parquet(target,index=False)
 
 def overlay(symbol,b):
