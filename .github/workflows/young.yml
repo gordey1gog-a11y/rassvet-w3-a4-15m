@@ -1,0 +1,40 @@
+name: Minute-only transfer covariates
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        required: true
+      slots:
+        default: '3'
+        required: true
+jobs:
+  feature:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.slots) }}
+      matrix:
+        sym: ${{ fromJSON(inputs.symbols) }}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      SYMBOL: ${{ matrix.sym }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip -q install "numpy<2.3" "pandas>=2.2,<3" pyarrow scipy numba requests
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47022458362
+          name: compact-${{ matrix.sym }}
+          path: compact
+      - run: python young_price.py "$SYMBOL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r1m-${{ matrix.sym }}
+          path: young/${{ matrix.sym }}/
+          compression-level: 0
+
