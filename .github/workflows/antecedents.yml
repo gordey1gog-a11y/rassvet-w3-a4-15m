@@ -1,0 +1,77 @@
+name: Strictly before the price extreme
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        required: true
+      slots:
+        default: '3'
+        required: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.slots) }}
+      matrix:
+        sym: ${{ fromJSON(inputs.symbols) }}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      SYMBOL: ${{ matrix.sym }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip -q install "pandas>=2.2,<3" numpy scipy pyarrow
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47036012115
+          name: surface-${{ matrix.sym }}
+          path: surface
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47022458362
+          name: features-${{ matrix.sym }}
+          path: wide
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47022458362
+          name: compact-${{ matrix.sym }}
+          path: compact
+      - run: python antecedent.py "$SYMBOL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pivot-${{ matrix.sym }}
+          path: |
+            antecedent/${{ matrix.sym }}/comparison.parquet
+            antecedent/${{ matrix.sym }}/FINGERPRINT_LINKS.parquet
+          compression-level: 0
+  aggregate:
+    needs: compare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip -q install pandas pyarrow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pivot-*
+          path: matched
+      - run: python combine_antecedents.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pivot-summary
+          path: combined/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pivot-all-sizes
+          path: pivot_all_sizes.parquet
+
