@@ -1,0 +1,48 @@
+name: Public archive research
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: JSON array of symbols
+        required: true
+      stage:
+        type: choice
+        options: [bars, features]
+        required: true
+      slots:
+        default: '3'
+        required: true
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.slots) }}
+      matrix:
+        symbol: ${{ fromJSON(inputs.symbols) }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      NUMBA_NUM_THREADS: '1'
+      SYMBOL: ${{ matrix.symbol }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip -q install "numpy<2.3" "pandas>=2.2,<3" pyarrow scipy numba requests
+      - run: python remote_ingest.py "$SYMBOL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bars-${{ matrix.symbol }}
+          path: compact/${{ matrix.symbol }}/
+          compression-level: 0
+      - if: inputs.stage == 'features'
+        run: python features.py "$SYMBOL"
+      - if: inputs.stage == 'features'
+        uses: actions/upload-artifact@v4
+        with:
+          name: features-${{ matrix.symbol }}
+          path: features/${{ matrix.symbol }}/
+          compression-level: 0
